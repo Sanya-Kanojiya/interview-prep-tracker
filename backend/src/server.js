@@ -1,4 +1,4 @@
-const express = require("express");
+const express = require("express"); //req. express package
 const dotenv = require("dotenv");
 const cors = require("cors");
 const connectDB = require("./config/db");
@@ -12,7 +12,7 @@ dotenv.config();
 
 connectDB();
 
-const app = express();
+const app = express();  // create server, save in app variable
 
 app.use(cors());
 app.use(express.json());
@@ -28,6 +28,6 @@ app.get("/", (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, () => {     //start server
   console.log(`Server running on port ${PORT}`);
 });

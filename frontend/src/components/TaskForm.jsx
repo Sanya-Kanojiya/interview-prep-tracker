@@ -22,10 +22,13 @@ function TaskForm({ onAddTask }) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow p-6 mb-6">
-      <h2 className="text-xl font-semibold mb-4">
+    <div className="card mb-6 p-6">
+      <h2 className="mb-1 text-lg font-semibold text-navy">
         Add New Task
       </h2>
+      <p className="mb-5 text-sm text-muted">
+        Keep the next step small and specific.
+      </p>
 
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
@@ -34,7 +37,7 @@ function TaskForm({ onAddTask }) {
             placeholder="Task Title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900"
+            className="field"
           />
         </div>
 
@@ -44,13 +47,13 @@ function TaskForm({ onAddTask }) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows="3"
-            className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900"
+            className="field-box"
           />
         </div>
 
         <button
           type="submit"
-          className="bg-gray-900 text-white px-5 py-2 rounded-lg hover:bg-gray-800"
+          className="btn-primary"
         >
           Create Task
         </button>

@@ -123,14 +123,14 @@ function Tasks() {
   // Loading UI
   if (loading) {
     return (
-      <div className="flex bg-gray-100">
+      <div className="app-shell">
         <Sidebar />
 
-        <div className="flex-1 min-h-screen">
+        <div className="page-wrap">
           <Navbar />
 
-          <div className="p-6">
-            <p className="text-lg">
+          <div className="page-body">
+            <p className="text-sm text-muted">
               Loading tasks...
             </p>
           </div>
@@ -141,32 +141,33 @@ function Tasks() {
 
   // Main UI
   return (
-    <div className="flex bg-gray-100">
+    <div className="app-shell">
       <Sidebar />
 
-      <div className="flex-1 min-h-screen">
+      <div className="page-wrap">
         <Navbar />
 
-        <div className="p-6">
-          <h1 className="text-3xl font-bold mb-6">
+        <div className="page-body">
+          <p className="page-kicker">Daily practice</p>
+          <h1 className="page-title mb-8">
             My Tasks
           </h1>
 
           <TaskForm onAddTask={addTask} />
 
           {tasks.length === 0 ? (
-            <div className="bg-white rounded-xl shadow p-10 text-center">
-              <h2 className="text-2xl font-semibold">
-                No Tasks Yet 📭
+            <div className="empty-state">
+              <h2 className="font-display text-2xl font-medium text-navy">
+                No Tasks Yet
               </h2>
 
-              <p className="text-gray-500 mt-2">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
                 Create your first task to start
                 tracking your interview preparation.
               </p>
             </div>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {tasks.map((task) => (
                 <TaskCard
                   key={task._id}

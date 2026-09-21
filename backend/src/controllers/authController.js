@@ -110,7 +110,7 @@ const getProfile = async (req, res) => {
 
 
 // Export Controllers
-module.exports = {
+module.exports = {  //jo server create kiya hai use export kro-> fir wo server.js wli file me req. kiya jayega 
   registerUser,
   loginUser,
   getProfile,

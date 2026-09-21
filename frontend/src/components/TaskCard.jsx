@@ -1,37 +1,38 @@
 function TaskCard({ task, onToggleStatus, onDelete }) {
     return (
-        <div className="bg-white rounded-xl shadow p-5 border hover:shadow-lg transition">
+        <div className="card card-hover p-6">
             <h2
-                className={`text-xl font-semibold ${task.status === "completed"
-                        ? "line-through text-gray-400"
-                        : ""
+                className={`text-xl font-semibold tracking-tight ${task.status === "completed"
+                        ? "text-[#9a9489] line-through"
+                        : "text-navy"
                     }`}
             >
                 {task.title}
             </h2>
 
-            <p className="text-gray-600 mt-2">
+            <p className="mt-2 text-sm leading-6 text-muted">
                 {task.description || "No description"}
             </p>
 
             <div className="mt-4">
                 <span
-                    className={`px-3 py-1 rounded-full text-sm font-medium ${task.status === "completed"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-yellow-100 text-yellow-700"
+                    className={`badge ${task.status === "completed"
+                            ? "bg-[#e8f5ee] text-[#1f7a4d]"
+                            : "bg-[#f8edd2] text-[#8a6418]"
                         }`}
                 >
                     {task.status}
                 </span>
             </div>
 
-            <div className="flex gap-3 mt-5">
+            <div className="mt-5 flex flex-wrap gap-3">
                 <button
                     onClick={() => onToggleStatus(task)}
-                    className={`px-4 py-2 rounded-lg text-white ${task.status === "completed"
-                            ? "bg-yellow-500 hover:bg-yellow-600"
-                            : "bg-green-600 hover:bg-green-700"
-                        }`}
+                    className={
+                        task.status === "completed"
+                            ? "btn-warn"
+                            : "btn-success"
+                    }
                 >
                     {task.status === "completed"
                         ? "Mark Pending"
@@ -40,7 +41,7 @@ function TaskCard({ task, onToggleStatus, onDelete }) {
 
                 <button
                     onClick={() => onDelete(task._id)}
-                    className="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700"
+                    className="btn-danger"
                 >
                     Delete
                 </button>

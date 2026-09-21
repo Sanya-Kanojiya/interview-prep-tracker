@@ -1,11 +1,11 @@
 function StatCard({ title, value }) {
   return (
-    <div className="bg-white rounded-xl shadow p-6">
-      <h3 className="text-gray-500 text-sm">
+    <div className="card card-hover p-6">
+      <h3 className="stat-label">
         {title}
       </h3>
 
-      <p className="text-3xl font-bold mt-2">
+      <p className="mt-3 font-display text-3xl font-medium tracking-tight text-navy">
         {value}
       </p>
     </div>

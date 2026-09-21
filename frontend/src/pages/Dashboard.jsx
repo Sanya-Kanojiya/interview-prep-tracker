@@ -39,18 +39,22 @@ function Dashboard() {
   };
 
   return (
-    <div className="flex bg-gray-100">
+    <div className="app-shell">
       <Sidebar />
 
-      <div className="flex-1 min-h-screen">
+      <div className="page-wrap">
         <Navbar />
 
-        <div className="p-6">
-          <h1 className="text-3xl font-bold mb-6">
-            Welcome Back 👋
+        <div className="page-body">
+          <p className="page-kicker">Today’s desk</p>
+          <h1 className="page-title mb-2">
+            Welcome back
           </h1>
+          <p className="mb-8 max-w-xl text-sm leading-6 text-muted">
+            A quiet view of your preparation — what you’ve finished, what’s still open, and how the season is moving.
+          </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             <StatCard
               title="Total Tasks"
               value={stats.totalTasks}

@@ -18,4 +18,4 @@ router.post("/login", loginUser);
 // Protected route
 router.get("/profile", protect, getProfile);
 
-module.exports = router;
+module.exports = router; 

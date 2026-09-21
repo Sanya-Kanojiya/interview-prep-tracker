@@ -120,47 +120,48 @@ function Interviews() {
     );
 
     return (
-        <div className="flex min-h-screen bg-gray-100">
+        <div className="app-shell">
 
             <Sidebar />
 
-            <div className="flex-1">
+            <div className="page-wrap">
 
                 <Navbar />
 
-                <div className="p-6">
+                <div className="page-body">
 
                     {/* ========================= */}
                     {/* 📌 TITLE */}
                     {/* ========================= */}
-                    <h1 className="text-3xl font-bold mb-6">
-                        Interview Scheduler 📅
+                    <p className="page-kicker">Conversation calendar</p>
+                    <h1 className="page-title mb-8">
+                        Interview Scheduler
                     </h1>
 
                     {/* ========================= */}
                     {/* 📌 ANALYTICS DASHBOARD (FIXED LAYOUT) */}
                     {/* ========================= */}
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-4">
 
-                        <div className="bg-white p-5 rounded-xl shadow border hover:shadow-lg transition">
-                            <h2 className="text-gray-500">Total</h2>
-                            <p className="text-2xl font-bold">{total}</p>
+                        <div className="card card-hover p-5">
+                            <h2 className="stat-label">Total</h2>
+                            <p className="mt-2 font-display text-2xl font-medium text-navy">{total}</p>
                         </div>
 
-                        <div className="bg-white p-5 rounded-xl shadow border hover:shadow-lg transition">
-                            <h2 className="text-blue-500">Upcoming</h2>
-                            <p className="text-2xl font-bold">{upcoming}</p>
+                        <div className="card card-hover p-5">
+                            <h2 className="stat-label">Upcoming</h2>
+                            <p className="mt-2 font-display text-2xl font-medium text-navy">{upcoming}</p>
                         </div>
 
-                        <div className="bg-white p-5 rounded-xl shadow border hover:shadow-lg transition">
-                            <h2 className="text-green-600">Done</h2>
-                            <p className="text-2xl font-bold">{done}</p>
+                        <div className="card card-hover p-5">
+                            <h2 className="stat-label text-[#1f7a4d]">Done</h2>
+                            <p className="mt-2 font-display text-2xl font-medium text-navy">{done}</p>
                         </div>
 
                         {/* ✅ FIXED: Rejected moved inside grid */}
-                        <div className="bg-white p-5 rounded-xl shadow border hover:shadow-lg transition">
-                            <h2 className="text-red-500">Rejected</h2>
-                            <p className="text-2xl font-bold">{rejected}</p>
+                        <div className="card card-hover p-5">
+                            <h2 className="stat-label text-[#b42318]">Rejected</h2>
+                            <p className="mt-2 font-display text-2xl font-medium text-navy">{rejected}</p>
                         </div>
 
                     </div>
@@ -168,18 +169,18 @@ function Interviews() {
                     {/* ========================= */}
                     {/* 📌 SUCCESS RATE BAR */}
                     {/* ========================= */}
-                    <div className="bg-white p-5 rounded-xl shadow border mb-6">
-                        <h2 className="text-red-500 font-semibold">
+                    <div className="card mb-6 p-5">
+                        <h2 className="stat-label">
                             Success Rate
                         </h2>
 
-                        <p className="text-2xl font-bold">
+                        <p className="mt-2 font-display text-2xl font-medium text-navy">
                             {successRate.toFixed(0)}%
                         </p>
 
-                        <div className="w-full bg-gray-200 h-2 mt-2 rounded">
+                        <div className="progress-track">
                             <div
-                                className="bg-green-500 h-2 rounded"
+                                className="progress-fill bg-[#1f7a4d]"
                                 style={{ width: `${successRate}%` }}
                             />
                         </div>
@@ -195,12 +196,12 @@ function Interviews() {
                             .map((i) => (
                                 <div
                                     key={i._id}
-                                    className="bg-blue-50 border border-blue-200 p-3 rounded mb-2"
+                                    className="mb-2 rounded-2xl border border-[#dce6f2] bg-[#eef3f8] p-4"
                                 >
-                                    <p className="font-semibold">
+                                    <p className="font-semibold text-navy">
                                         {i.company}
                                     </p>
-                                    <p className="text-sm text-gray-600">
+                                    <p className="text-sm text-muted">
                                         {i.round} -{" "}
                                         {new Date(i.date).toLocaleString()}
                                     </p>
@@ -213,14 +214,14 @@ function Interviews() {
                     {/* ========================= */}
                     <form
                         onSubmit={addInterview}
-                        className="bg-white p-4 rounded-xl shadow mb-6 grid md:grid-cols-2 gap-4"
+                        className="card mb-6 grid gap-4 p-5 md:grid-cols-2"
                     >
                         <input
                             name="company"
                             placeholder="Company Name"
                             value={form.company}
                             onChange={handleChange}
-                            className="border p-2 rounded"
+                            className="field"
                         />
 
                         <input
@@ -228,14 +229,14 @@ function Interviews() {
                             type="datetime-local"
                             value={form.date}
                             onChange={handleChange}
-                            className="border p-2 rounded"
+                            className="field"
                         />
 
                         <select
                             name="round"
                             value={form.round}
                             onChange={handleChange}
-                            className="border p-2 rounded"
+                            className="field"
                         >
                             <option>Technical</option>
                             <option>HR</option>
@@ -247,7 +248,7 @@ function Interviews() {
                             name="role"
                             value={form.role}
                             onChange={handleChange}
-                            className="border p-2 rounded"
+                            className="field"
                         >
                             <option>SDE</option>
                             <option>SDE Intern</option>
@@ -260,12 +261,12 @@ function Interviews() {
                             placeholder="Notes..."
                             value={form.notes}
                             onChange={handleChange}
-                            className="border p-2 rounded md:col-span-2"
+                            className="field-box md:col-span-2"
                         />
 
                         <button
                             type="submit"
-                            className="bg-black text-white py-2 rounded md:col-span-2"
+                            className="btn-primary md:col-span-2"
                         >
                             Add Interview
                         </button>
@@ -274,40 +275,40 @@ function Interviews() {
                     {/* ========================= */}
                     {/* 📌 LIST (SORTED FIX APPLIED) */}
                     {/* ========================= */}
-                    <div className="grid md:grid-cols-2 gap-4">
+                    <div className="grid gap-4 md:grid-cols-2">
 
                         {sortedInterviews.map((i) => (
                             <div
                                 key={i._id}
-                                className="bg-white p-5 rounded-xl shadow border hover:shadow-lg transition"
+                                className="card card-hover p-5"
                             >
-                                <h2 className="text-xl font-bold">
+                                <h2 className="text-xl font-semibold tracking-tight text-navy">
                                     {i.company}
                                 </h2>
 
-                                <p className="text-gray-600">
+                                <p className="mt-1 text-sm text-muted">
                                     Role: {i.role}
                                 </p>
 
-                                <p>
+                                <p className="text-sm text-navy">
                                     Round:{" "}
                                     <span className="font-semibold">
                                         {i.round}
                                     </span>
                                 </p>
 
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-muted">
                                     {new Date(i.date).toLocaleString()}
                                 </p>
 
                                 {/* STATUS */}
                                 <p
-                                    className={`mt-2 font-semibold px-3 py-1 inline-block rounded ${
+                                    className={`badge mt-3 ${
                                         i.status === "Upcoming"
-                                            ? "bg-blue-100 text-blue-700"
+                                            ? "bg-[#e8eef6] text-navy"
                                             : i.status === "Done"
-                                            ? "bg-green-100 text-green-700"
-                                            : "bg-red-100 text-red-700"
+                                            ? "bg-[#e8f5ee] text-[#1f7a4d]"
+                                            : "bg-[#f8e8e6] text-[#b42318]"
                                     }`}
                                 >
                                     {i.status}
@@ -315,38 +316,38 @@ function Interviews() {
 
                                 {/* NOTES */}
                                 {i.notes && (
-                                    <p className="text-gray-600 mt-2">
+                                    <p className="mt-3 text-sm leading-6 text-muted">
                                         {i.notes}
                                     </p>
                                 )}
 
                                 {/* ACTIONS */}
-                                <div className="flex gap-2 mt-4 flex-wrap">
+                                <div className="mt-4 flex flex-wrap gap-2">
 
                                     <button
                                         onClick={() => updateStatus(i, "Done")}
-                                        className="bg-green-600 text-white px-3 py-1 rounded"
+                                        className="btn-success"
                                     >
                                         Done
                                     </button>
 
                                     <button
                                         onClick={() => updateStatus(i, "Rejected")}
-                                        className="bg-yellow-600 text-white px-3 py-1 rounded"
+                                        className="btn-warn"
                                     >
                                         Reject
                                     </button>
 
                                     <button
                                         onClick={() => updateStatus(i, "Upcoming")}
-                                        className="bg-blue-600 text-white px-3 py-1 rounded"
+                                        className="btn-primary px-4 py-2"
                                     >
                                         Reset
                                     </button>
 
                                     <button
                                         onClick={() => deleteInterview(i._id)}
-                                        className="bg-red-600 text-white px-3 py-1 rounded"
+                                        className="btn-danger"
                                     >
                                         Delete
                                     </button>
@@ -361,9 +362,11 @@ function Interviews() {
                     {/* 📌 EMPTY STATE */}
                     {/* ========================= */}
                     {interviews.length === 0 && (
-                        <p className="text-center mt-10 text-gray-500">
-                            No interviews scheduled 📅
-                        </p>
+                        <div className="empty-state mt-4">
+                            <p className="text-sm text-muted">
+                                No interviews scheduled
+                            </p>
+                        </div>
                     )}
 
                 </div>

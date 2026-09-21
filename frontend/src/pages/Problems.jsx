@@ -120,14 +120,15 @@ function Problems() {
 
 
     return (
-        <div className="flex bg-gray-100 min-h-screen">
+        <div className="app-shell">
             <Sidebar />
 
-            <div className="flex-1">
+            <div className="page-wrap">
                 <Navbar />
 
-                <div className="p-6">
-                    <h1 className="text-3xl font-bold mb-6">
+                <div className="page-body">
+                    <p className="page-kicker">Problem set</p>
+                    <h1 className="page-title mb-8">
                         DSA Tracker
                     </h1>
 
@@ -136,35 +137,35 @@ function Problems() {
                         placeholder="Search problem..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full mb-4 p-2 border rounded"
+                        className="field mb-6"
                     />
 
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-4">
 
-                        <div className="bg-white p-4 rounded shadow">
-                            <h2 className="text-gray-500">Total</h2>
-                            <p className="text-2xl font-bold">{total}</p>
+                        <div className="card p-5">
+                            <h2 className="stat-label">Total</h2>
+                            <p className="mt-2 font-display text-2xl font-medium text-navy">{total}</p>
                         </div>
 
-                        <div className="bg-white p-4 rounded shadow">
-                            <h2 className="text-green-600">Solved</h2>
-                            <p className="text-2xl font-bold">{solved}</p>
+                        <div className="card p-5">
+                            <h2 className="stat-label text-[#1f7a4d]">Solved</h2>
+                            <p className="mt-2 font-display text-2xl font-medium text-navy">{solved}</p>
                         </div>
 
-                        <div className="bg-white p-4 rounded shadow">
-                            <h2 className="text-red-500">Unsolved</h2>
-                            <p className="text-2xl font-bold">{unsolved}</p>
+                        <div className="card p-5">
+                            <h2 className="stat-label text-[#b42318]">Unsolved</h2>
+                            <p className="mt-2 font-display text-2xl font-medium text-navy">{unsolved}</p>
                         </div>
 
-                        <div className="bg-white p-4 rounded shadow">
-                            <h2 className="text-blue-500">Progress</h2>
-                            <p className="text-2xl font-bold">
+                        <div className="card p-5">
+                            <h2 className="stat-label">Progress</h2>
+                            <p className="mt-2 font-display text-2xl font-medium text-navy">
                                 {progress.toFixed(0)}%
                             </p>
 
-                            <div className="w-full bg-gray-200 h-2 mt-2 rounded">
+                            <div className="progress-track">
                                 <div
-                                    className="bg-blue-500 h-2 rounded"
+                                    className="progress-fill"
                                     style={{ width: `${progress}%` }}
                                 ></div>
                             </div>
@@ -175,14 +176,14 @@ function Problems() {
                     {/* FORM */}
                     <form
                         onSubmit={addProblem}
-                        className="bg-white p-4 rounded-xl shadow mb-6 grid grid-cols-2 gap-4"
+                        className="card mb-6 grid grid-cols-1 gap-4 p-5 md:grid-cols-2"
                     >
                         <input
                             name="title"
                             placeholder="Problem Title"
                             value={form.title}
                             onChange={handleChange}
-                            className="border p-2 rounded"
+                            className="field"
                         />
 
                         <input
@@ -190,14 +191,14 @@ function Problems() {
                             placeholder="Topic (Array, DP...)"
                             value={form.topic}
                             onChange={handleChange}
-                            className="border p-2 rounded"
+                            className="field"
                         />
 
                         <select
                             name="platform"
                             value={form.platform}
                             onChange={handleChange}
-                            className="border p-2 rounded"
+                            className="field"
                         >
                             <option>LeetCode</option>
                             <option>GFG</option>
@@ -209,7 +210,7 @@ function Problems() {
                             name="difficulty"
                             value={form.difficulty}
                             onChange={handleChange}
-                            className="border p-2 rounded"
+                            className="field"
                         >
                             <option>Easy</option>
                             <option>Medium</option>
@@ -218,20 +219,20 @@ function Problems() {
 
                         <button
                             type="submit"
-                            className="col-span-2 bg-black text-white py-2 rounded"
+                            className="btn-primary md:col-span-2"
                         >
                             Add Problem
                         </button>
                     </form>
 
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
 
                         <select
                             onChange={(e) =>
                                 setFilter({ ...filter, topic: e.target.value })
                             }
-                            className="p-2 border rounded"
+                            className="field"
                         >
                             <option>All</option>
                             <option>Arrays</option>
@@ -244,7 +245,7 @@ function Problems() {
                             onChange={(e) =>
                                 setFilter({ ...filter, difficulty: e.target.value })
                             }
-                            className="p-2 border rounded"
+                            className="field"
                         >
                             <option>All</option>
                             <option>Easy</option>
@@ -256,7 +257,7 @@ function Problems() {
                             onChange={(e) =>
                                 setFilter({ ...filter, platform: e.target.value })
                             }
-                            className="p-2 border rounded"
+                            className="field"
                         >
                             <option>All</option>
                             <option>LeetCode</option>
@@ -267,44 +268,44 @@ function Problems() {
                     </div>
 
                     {/* LIST */}
-                    <div className="grid md:grid-cols-2 gap-4">
+                    <div className="grid gap-4 md:grid-cols-2">
                         {filteredProblems.map((p) => (
                             <div
                                 key={p._id}
-                                className="bg-white p-4 rounded-xl shadow"
+                                className="card card-hover p-5"
                             >
-                                <h2 className="text-xl font-semibold">
+                                <h2 className="text-xl font-semibold tracking-tight text-navy">
                                     {p.title}
                                 </h2>
 
-                                <p className="text-gray-600">
+                                <p className="mt-1 text-sm text-muted">
                                     {p.topic} | {p.platform}
                                 </p>
 
-                                <p className="mt-1">
+                                <p className="mt-2 text-sm text-navy">
                                     Difficulty: {p.difficulty}
                                 </p>
 
                                 <p
-                                    className={`mt-2 font-semibold ${p.status === "Solved"
-                                        ? "text-green-600"
-                                        : "text-red-500"
+                                    className={`mt-3 text-sm font-semibold ${p.status === "Solved"
+                                        ? "text-[#1f7a4d]"
+                                        : "text-[#b42318]"
                                         }`}
                                 >
                                     {p.status}
                                 </p>
 
-                                <div className="flex gap-2 mt-4">
+                                <div className="mt-4 flex flex-wrap gap-2">
                                     <button
                                         onClick={() => toggleStatus(p)}
-                                        className="bg-blue-500 text-white px-3 py-1 rounded"
+                                        className="btn-primary px-4 py-2"
                                     >
                                         Toggle
                                     </button>
 
                                     <button
                                         onClick={() => deleteProblem(p._id)}
-                                        className="bg-red-500 text-white px-3 py-1 rounded"
+                                        className="btn-danger"
                                     >
                                         Delete
                                     </button>
@@ -315,9 +316,11 @@ function Problems() {
 
                     {/* EMPTY STATE */}
                     {filteredProblems.length === 0 && (
-                        <p className="text-center mt-10 text-gray-500">
-                            No problems added yet 🚀
-                        </p>
+                        <div className="empty-state mt-4">
+                            <p className="text-sm text-muted">
+                                No problems added yet
+                            </p>
+                        </div>
                     )}
                 </div>
             </div>

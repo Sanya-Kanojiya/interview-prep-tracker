@@ -1,1 +1,116 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --color-navy: #1b2744;
+  --color-navy-deep: #141c32;
+  --color-navy-soft: #243154;
+  --color-cream: #f4efe6;
+  --color-cream-dark: #ebe4d6;
+  --color-gold: #e2ae4a;
+  --color-ink: #1b2744;
+  --color-muted: #6d6a62;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.app-shell {
+  @apply flex min-h-screen flex-col bg-cream md:flex-row;
+}
+
+.page-wrap {
+  @apply flex min-h-screen flex-1 flex-col;
+}
+
+.page-body {
+  @apply mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8;
+}
+
+.page-title {
+  @apply font-display text-3xl font-medium tracking-tight text-navy sm:text-4xl;
+}
+
+.page-kicker {
+  @apply mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold;
+}
+
+.card {
+  @apply rounded-2xl border border-[#e7dfd0] bg-white/90 shadow-[0_10px_30px_rgba(27,39,68,0.06)] transition duration-200;
+}
+
+.card-hover {
+  @apply hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(27,39,68,0.1)];
+}
+
+.field {
+  @apply w-full rounded-full border border-[#e2ddd4] bg-white px-4 py-3 text-sm text-navy placeholder:text-[#9a9489] outline-none transition duration-200 focus:border-navy focus:ring-4 focus:ring-navy/10;
+}
+
+.field-box {
+  @apply w-full rounded-2xl border border-[#e2ddd4] bg-white px-4 py-3 text-sm text-navy placeholder:text-[#9a9489] outline-none transition duration-200 focus:border-navy focus:ring-4 focus:ring-navy/10;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-60;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-full border border-[#e2ddd4] bg-white px-4 py-2 text-sm font-medium text-navy transition duration-200 hover:border-navy/30 hover:bg-cream;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition duration-200;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center rounded-full bg-[#b42318] px-4 py-2 text-sm font-medium text-white transition duration-200 hover:bg-[#911c14];
+}
+
+.btn-success {
+  @apply inline-flex items-center justify-center rounded-full bg-[#1f7a4d] px-4 py-2 text-sm font-medium text-white transition duration-200 hover:bg-[#17633e];
+}
+
+.btn-warn {
+  @apply inline-flex items-center justify-center rounded-full bg-gold px-4 py-2 text-sm font-medium text-navy transition duration-200 hover:bg-[#d4a03d];
+}
+
+.label {
+  @apply mb-1.5 block text-sm font-medium text-navy;
+}
+
+.stat-label {
+  @apply text-xs font-semibold uppercase tracking-[0.16em] text-muted;
+}
+
+.empty-state {
+  @apply rounded-2xl border border-[#e7dfd0] bg-white/90 px-8 py-14 text-center shadow-[0_10px_30px_rgba(27,39,68,0.06)];
+}
+
+.progress-track {
+  @apply mt-3 h-2 w-full overflow-hidden rounded-full bg-cream-dark;
+}
+
+.progress-fill {
+  @apply h-2 rounded-full bg-navy transition-all duration-300;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+}
